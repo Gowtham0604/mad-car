@@ -1,0 +1,54 @@
+{
+  "private": true,
+  "name": "mad-car",
+  "version": "0.0.0",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "deploy": "npm run test && npm run type-check && npm run lint && devvit upload",
+    "dev": "concurrently -k -p \"[{name}]\" -n \"BUILD,DEVVIT\" -c \"blue,magenta\" \"vite build --watch\" \"dotenv -e .env -- devvit playtest\"",
+    "dev:devvit": "dotenv -e .env -- devvit playtest",
+    "launch": "npm run deploy && devvit publish",
+    "lint": "eslint 'src/**/*.{ts,tsx}'",
+    "login": "devvit login",
+    "prettier": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "type-check": "tsc --build"
+  },
+  "engines": {
+    "node": ">=22.2.0"
+  },
+  "dependencies": {
+    "@devvit/start": "0.13.3",
+    "@devvit/web": "0.13.3",
+    "@hono/node-server": "2.0.3",
+    "devvit": "0.13.3",
+    "hono": "4.12.21",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@devvit/test": "0.13.3",
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/vite": "4.3.0",
+    "@types/node": "^22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "concurrently": "^9.2.1",
+    "dotenv-cli": "^11.0.0",
+    "eslint": "10.4.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.2",
+    "globals": "17.6.0",
+    "prettier": "3.8.3",
+    "tailwindcss": "4.3.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.59.4",
+    "vite": "8.0.13",
+    "vitest": "^4.1.6"
+  }
+}
